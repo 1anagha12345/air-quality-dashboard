@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Air Quality Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/tailwind-config.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Custom Styles -->
+    <link href="./css/styles.css" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface min-h-screen overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#090f0e]/80 backdrop-blur-md border-b border-[#9effc8]/15 shadow-[0_8px_32px_0_rgba(158,255,200,0.06)]">
+    <div class="flex justify-between items-center h-16 px-8 w-full">
+        <div class="flex items-center gap-8">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#9effc8]" data-icon="eco">eco</span>
+                <h1 class="text-2xl font-bold tracking-tighter text-[#9effc8] font-['Space_Grotesk'] uppercase">Air Quality Dashboard</h1>
+            </div>
+            <div class="relative w-96 group">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-sm group-focus-within:text-primary transition-colors">search</span>
+                <input id="search-input" class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-primary/50 transition-all placeholder:text-outline-variant/50" placeholder="Search city or region..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+            <button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">wb_sunny</span></button>
+            <div class="w-10 h-10 rounded-full border border-primary/20 p-0.5 overflow-hidden cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <img alt="User Profile" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHHHzhzRUCMbYMlasB3mDg8IIyxGGdQdJ1NH1V0IcEmMzj4uyQ6qOyz9uepkWLSj4jgYKpDJXyymQj_-1qMvc0HfVAbYzryzWppbMBpfWz1C6ASbbBS5INAMn27FjCvvyQuvTLHp6-R4bWkZtDulIZpZUQyINBFWgJByohMxb_yK5XsJCcaPC41JBMcTs3qI3YXnJZRYIO2dbzGajHHaYhz5h6LhST-FIZ-bkMmUmC06EeHRq2tixzfAsM1DEACeCou519HzsQNaM"/>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#090f0e]/40 backdrop-blur-xl border-r border-[#9effc8]/10 flex flex-col py-6 px-4 gap-2 z-40">
+    <div class="flex flex-col gap-1 mb-8 px-2">
+        <div class="bg-[#9effc8]/10 text-[#9effc8] border-r-4 border-[#9effc8] flex items-center gap-3 py-3 px-4 rounded-lg cursor-pointer transition-all duration-200">
+            <span class="material-symbols-outlined text-xl">dashboard</span>
+            <span class="font-['Inter'] text-sm font-medium">Dashboard</span>
+        </div>
+        <div class="text-[#e6ecea]/50 hover:bg-[#9effc8]/5 hover:translate-x-1 flex items-center gap-3 py-3 px-4 rounded-lg cursor-pointer transition-all duration-200">
+            <span class="material-symbols-outlined text-xl">public</span>
+            <span class="font-['Inter'] text-sm font-medium">Global Map</span>
+        </div>
+        <div class="text-[#e6ecea]/50 hover:bg-[#9effc8]/5 hover:translate-x-1 flex items-center gap-3 py-3 px-4 rounded-lg cursor-pointer transition-all duration-200">
+            <span class="material-symbols-outlined text-xl">insights</span>
+            <span class="font-['Inter'] text-sm font-medium">Analytics</span>
+        </div>
+        <div class="text-[#e6ecea]/50 hover:bg-[#9effc8]/5 hover:translate-x-1 flex items-center gap-3 py-3 px-4 rounded-lg cursor-pointer transition-all duration-200">
+            <span class="material-symbols-outlined text-xl">settings</span>
+            <span class="font-['Inter'] text-sm font-medium">Settings</span>
+        </div>
+    </div>
+    <div class="mt-auto p-4 glass-card rounded-2xl text-center space-y-3">
+        <div class="flex justify-center"><span class="material-symbols-outlined text-[#9effc8] text-3xl">auto_awesome</span></div>
+        <p class="text-xs text-on-surface-variant font-body">Get advanced hyper-local predictions.</p>
+        <button class="w-full py-2 bg-gradient-to-r from-primary/80 to-primary text-on-primary rounded-xl text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all">Upgrade to Pro</button>
+    </div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-64 pt-16 min-h-screen">
+    <div class="max-w-7xl mx-auto p-8 space-y-10">
+        <!-- Hero Section -->
+        <section class="grid grid-cols-1 gap-8">
+            <div class="w-full">
+                <div class="glass-card rounded-[2.5rem] p-10 relative overflow-hidden flex items-center justify-between group">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 blur-[120px] rounded-full group-hover:bg-primary/20 transition-all duration-700"></div>
+                    <div class="space-y-6 relative z-10">
+                        <div class="space-y-1">
+                            <span class="text-on-surface-variant uppercase tracking-[0.3em] font-headline text-xs font-semibold">Live Monitoring</span>
+                            <h2 id="city-name" class="text-4xl font-headline font-bold text-on-surface">San Francisco, CA</h2>
+                            <p id="last-updated" class="text-on-surface-variant/80 font-body">Updated 2 minutes ago</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span id="status-pill" class="inline-flex items-center px-4 py-1.5 rounded-full border border-tertiary text-tertiary font-label text-xs font-bold uppercase tracking-widest bg-tertiary/10">
+                                <span class="w-2 h-2 rounded-full bg-tertiary mr-2 animate-pulse"></span>
+                                Status: Good
+                            </span>
+                            <button id="predict-btn" class="px-6 py-2.5 rounded-full bg-surface-container-highest border border-primary/30 text-primary font-headline font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all active:scale-95 shadow-[0_0_20px_rgba(158,255,200,0.1)]">
+                                Predict AQI
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <div id="aqi-value" class="text-[9rem] font-headline font-bold leading-none tracking-tighter text-primary drop-shadow-[0_0_25px_rgba(158,255,200,0.5)] group-hover:scale-105 transition-transform duration-500">
+                            42
+                        </div>
+                        <p id="aqi-status" class="text-lg font-headline font-medium text-primary/60 uppercase tracking-widest mt-[-1rem]">Excellent</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Visualization Section -->
+        <section class="space-y-6 hidden">
+            <!-- Included as hidden since this chart represents complex static elements from mockup -->
+            <div class="flex justify-between items-end">
+                <h3 class="font-headline font-bold text-2xl tracking-wide text-on-surface">Atmospheric Composition</h3>
+            </div>
+            <!-- Empty element representing chart to keep the structure the same but avoid clutter -->
+        </section>
+        <!-- Pollutant Grid (3 Columns) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col gap-6 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-primary font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-1 block">Component</span>
+                        <h4 class="text-on-surface font-headline font-bold text-xl uppercase tracking-tighter">PM 2.5</h4>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-2xl group-hover:rotate-12 transition-transform" data-icon="filter_vintage">filter_vintage</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="pm25-val" class="text-4xl font-headline font-bold">12</span>
+                    <span class="text-sm font-body text-outline tracking-wider">µg/m³</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-[10px] uppercase text-outline font-bold tracking-widest">
+                        <span>Min</span> <span>Adjust Range</span> <span>Max</span>
+                    </div>
+                    <input id="pm25-slider" class="w-full h-1.5 bg-surface-container rounded-full appearance-none cursor-pointer custom-slider" max="250" min="0" step="0.1" type="range" value="12"/>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col gap-6 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-primary font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-1 block">Component</span>
+                        <h4 class="text-on-surface font-headline font-bold text-xl uppercase tracking-tighter">PM 10</h4>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-2xl group-hover:rotate-12 transition-transform" data-icon="blur_on">blur_on</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="pm10-val" class="text-4xl font-headline font-bold">24</span>
+                    <span class="text-sm font-body text-outline tracking-wider">µg/m³</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-[10px] uppercase text-outline font-bold tracking-widest">
+                        <span>Min</span> <span>Adjust Range</span> <span>Max</span>
+                    </div>
+                    <input id="pm10-slider" class="w-full h-1.5 bg-surface-container rounded-full appearance-none cursor-pointer custom-slider" max="430" min="0" step="0.1" type="range" value="24"/>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col gap-6 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-secondary font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-1 block">Component</span>
+                        <h4 class="text-on-surface font-headline font-bold text-xl uppercase tracking-tighter">NO2</h4>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary text-2xl group-hover:rotate-12 transition-transform" data-icon="gas_meter">gas_meter</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="no2-val" class="text-4xl font-headline font-bold">8.4</span>
+                    <span class="text-sm font-body text-outline tracking-wider">µg/m³</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-[10px] uppercase text-outline font-bold tracking-widest">
+                        <span>Min</span> <span>Adjust Range</span> <span>Max</span>
+                    </div>
+                    <input id="no2-slider" class="w-full h-1.5 bg-surface-container rounded-full appearance-none cursor-pointer custom-slider" max="250" min="0" step="0.1" type="range" value="8.4"/>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col gap-6 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-secondary font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-1 block">Component</span>
+                        <h4 class="text-on-surface font-headline font-bold text-xl uppercase tracking-tighter">SO2</h4>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary text-2xl group-hover:rotate-12 transition-transform" data-icon="factory">factory</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="so2-val" class="text-4xl font-headline font-bold">1.2</span>
+                    <span class="text-sm font-body text-outline tracking-wider">µg/m³</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-[10px] uppercase text-outline font-bold tracking-widest">
+                        <span>Min</span> <span>Adjust Range</span> <span>Max</span>
+                    </div>
+                    <input id="so2-slider" class="w-full h-1.5 bg-surface-container rounded-full appearance-none cursor-pointer custom-slider" max="250" min="0" step="0.1" type="range" value="1.2"/>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col gap-6 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-tertiary font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-1 block">Component</span>
+                        <h4 class="text-on-surface font-headline font-bold text-xl uppercase tracking-tighter">CO</h4>
+                    </div>
+                    <span class="material-symbols-outlined text-tertiary text-2xl group-hover:rotate-12 transition-transform" data-icon="cloud">cloud</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="co-val" class="text-4xl font-headline font-bold">0.4</span>
+                    <span class="text-sm font-body text-outline tracking-wider">µg/m³</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-[10px] uppercase text-outline font-bold tracking-widest">
+                        <span>Min</span> <span>Adjust Range</span> <span>Max</span>
+                    </div>
+                    <input id="co-slider" class="w-full h-1.5 bg-surface-container rounded-full appearance-none cursor-pointer custom-slider" max="50" min="0" step="0.1" type="range" value="0.4"/>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col gap-6 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="text-secondary font-headline text-[10px] font-bold uppercase tracking-[0.2em] mb-1 block">Component</span>
+                        <h4 class="text-on-surface font-headline font-bold text-xl uppercase tracking-tighter">O3</h4>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary text-2xl group-hover:rotate-12 transition-transform" data-icon="wb_sunny">wb_sunny</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="o3-val" class="text-4xl font-headline font-bold">32</span>
+                    <span class="text-sm font-body text-outline tracking-wider">µg/m³</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between text-[10px] uppercase text-outline font-bold tracking-widest">
+                        <span>Min</span> <span>Adjust Range</span> <span>Max</span>
+                    </div>
+                    <input id="o3-slider" class="w-full h-1.5 bg-surface-container rounded-full appearance-none cursor-pointer custom-slider" max="250" min="0" step="0.1" type="range" value="32"/>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<script src="./js/app.js"></script>
+</body>
+</html>

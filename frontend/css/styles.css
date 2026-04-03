@@ -1,0 +1,42 @@
+body {
+    background-color: #090f0e;
+    color: #e6ecea;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+.glass-card {
+    background: rgba(31, 39, 38, 0.15);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(158, 255, 200, 0.08);
+    transition: all 0.3s ease;
+}
+.glass-card:hover {
+    border-color: rgba(158, 255, 200, 0.2);
+    background: rgba(31, 39, 38, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(158, 255, 200, 0.04);
+}
+.neon-glow-primary {
+    box-shadow: 0 0 30px rgba(158, 255, 200, 0.15);
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #9effc8;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(158, 255, 200, 0.8);
+}
+.custom-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #9effc8;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(158, 255, 200, 0.8);
+}
