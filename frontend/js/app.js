@@ -144,6 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error("Failed to connect to Python backend:", error);
+            alert("⚠️ The Python Backend Engine is currently OFFLINE. Please run 'python main.py' in the backend folder to see predictions!");
+            aqiValueEl.innerText = "--";
         }
     }
 });

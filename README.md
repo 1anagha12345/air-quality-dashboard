@@ -66,7 +66,7 @@ python main.py
 Open a **new, separate** terminal in the main project folder and run:
 ```bash
 cd frontend
-python -m http.server 3000
+python run.py
 ```
 
 ### 4. Access the Dashboard
